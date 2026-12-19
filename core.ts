@@ -1,6 +1,5 @@
 import type { Browser } from "playwright-core";
 
-/** Default browser server endpoint (mine-browser.container). */
 const DEFAULT_ENDPOINT = "ws://127.0.0.1:9222";
 
 /** Connect timeout; playwright's connect() defaults to 0 (no timeout). */
@@ -29,15 +28,12 @@ async function connectBrowser(endpoint: string, timeoutMs: number): Promise<Brow
     return await chromium.connect(endpoint, { timeout: timeoutMs });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    throw new Error(
-      `Cannot reach the mine browser server at ${endpoint} (${message}). ` +
-        "Start it with `systemctl --user start mine-browser.service`.",
-    );
+    throw new Error(`Cannot reach the browser server at ${endpoint} (${message}).`);
   }
 }
 
 /**
- * Fetch a URL through the mine browser server and return its main readable
+ * Fetch a URL through the browser server and return its main readable
  * content as clean markdown.
  *
  * This is the whole library: no truncation, no temp files, no presentation.

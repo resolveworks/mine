@@ -12,7 +12,7 @@ export interface FetchMarkdownOptions {
     signal?: AbortSignal;
 }
 /**
- * Fetch a URL through the mine browser server and return its main readable
+ * Fetch a URL through the browser server and return its main readable
  * content as clean markdown.
  *
  * This is the whole library: no truncation, no temp files, no presentation.
